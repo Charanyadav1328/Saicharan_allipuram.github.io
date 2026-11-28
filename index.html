@@ -1,0 +1,920 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Venkata Naga Sai Charan | Portfolio</title>
+
+<meta name="description" content="Personal portfolio of Venkata Naga Sai Charan - Software Developer, Generative AI and RAG enthusiast.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --bg: #080d1b;
+    --card: #111a2d;
+    --blue: #60a5fa;
+    --purple: #a78bfa;
+    --text: #f1f5f9;
+    --muted: #a1acc0;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,13,27,.95);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: 0;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: #2563eb;
+    filter: blur(180px);
+    opacity: .2;
+    right: 0;
+    top: 80px;
+    border-radius: 50%;
+}
+
+.hero-content {
+    position: relative;
+    max-width: 800px;
+}
+
+.tag {
+    display: inline-block;
+    color: #93c5fd;
+    background: rgba(59,130,246,.12);
+    border: 1px solid rgba(96,165,250,.3);
+    border-radius: 30px;
+    padding: 7px 16px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(42px,7vw,76px);
+    line-height: 1.12;
+    margin-bottom: 18px;
+}
+
+.gradient {
+    background: linear-gradient(90deg,#60a5fa,#a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 23px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.primary {
+    color: #07111f;
+    background: linear-gradient(90deg,#60a5fa,#a78bfa);
+}
+
+.secondary {
+    border: 1px solid var(--border);
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(96,165,250,.2);
+}
+
+.socials {
+    display: flex;
+    gap: 23px;
+    margin-top: 35px;
+}
+
+.socials a {
+    color: var(--muted);
+    font-size: 23px;
+    transition: .3s;
+}
+
+.socials a:hover {
+    color: var(--blue);
+    transform: translateY(-4px);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 85px 0;
+    scroll-margin-top: 70px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 36px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.line {
+    width: 55px;
+    height: 4px;
+    margin: 15px auto;
+    border-radius: 10px;
+    background: linear-gradient(90deg,var(--blue),var(--purple));
+}
+
+/* ABOUT */
+
+.about-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 35px;
+    border-radius: 15px;
+}
+
+.about-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: .3s;
+}
+
+.skill-card:hover,
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--blue);
+}
+
+.skill-card i {
+    font-size: 28px;
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.skill-card h3 {
+    font-family: 'Outfit',sans-serif;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 28px;
+    transition: .3s;
+}
+
+.project-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(96,165,250,.12);
+    display: grid;
+    place-items: center;
+    color: var(--blue);
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.project-card h3 {
+    font-family: 'Outfit',sans-serif;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.tech span {
+    font-size: 11px;
+    color: #bfdbfe;
+    background: rgba(59,130,246,.12);
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.project-link {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* EDUCATION */
+
+.education-card {
+    background: var(--card);
+    border-left: 3px solid var(--blue);
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.education-card h3 {
+    font-size: 19px;
+}
+
+.education-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    text-align: center;
+    background: linear-gradient(135deg,#15294b,#191932);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 50px 25px;
+}
+
+.contact-box h2 {
+    font-family: 'Outfit',sans-serif;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.contact-socials {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.contact-socials a {
+    font-size: 24px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.contact-socials a:hover {
+    color: var(--blue);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:768px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #10182a;
+        flex-direction: column;
+        padding: 25px 7%;
+        gap: 18px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 580px;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+}
+
+@media(max-width:480px) {
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .about-card {
+        padding: 22px;
+    }
+
+    .contact-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+<nav class="container">
+
+    <a href="#home" class="logo">Sai<span>.</span></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</nav>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+<div class="container">
+
+<div class="hero-content">
+
+    <span class="tag">
+        <i class="fas fa-circle" style="font-size:7px"></i>
+        SOFTWARE DEVELOPMENT & GENERATIVE AI
+    </span>
+
+    <h1>
+        Hello, I'm<br>
+        <span class="gradient">Sai Charan.</span>
+    </h1>
+
+    <h2>Aspiring Software Developer | GenAI Enthusiast</h2>
+
+    <p>
+        I am a Computer Science Engineering student passionate
+        about software development and emerging AI technologies.
+        I enjoy building practical solutions using Python, Java,
+        MERN Stack and Generative AI. I believe in continuous
+        learning, creative thinking and solving real-world problems.
+    </p>
+
+    <div class="buttons">
+        <a href="#projects" class="btn primary">
+            Explore My Projects
+        </a>
+
+        <a href="#contact" class="btn secondary">
+            Get In Touch
+        </a>
+    </div>
+
+    <!-- SOCIAL PROFILE LINKS -->
+
+    <div class="socials">
+
+        <a href="https://github.com/Charanyadav1328"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="GitHub">
+            <i class="fab fa-github"></i>
+        </a>
+
+        <a href="https://www.linkedin.com/in/venkata-naga-sai-charan-allipuram-1350072a3/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="LinkedIn">
+            <i class="fab fa-linkedin"></i>
+        </a>
+
+        <a href="mailto:YOUR-EMAIL@gmail.com"
+           aria-label="Email">
+            <i class="fas fa-envelope"></i>
+        </a>
+
+    </div>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+<div class="section-heading">
+    <h2>About <span class="gradient">Me</span></h2>
+    <div class="line"></div>
+    <p>A little introduction about my journey.</p>
+</div>
+
+<div class="about-card">
+
+    <p>
+        I am a Computer Science Engineering student at
+        Kalasalingam University with a strong interest in
+        programming, software development and Artificial Intelligence.
+    </p>
+
+    <p>
+        I have explored technologies such as Python, Java,
+        MERN Stack, Machine Learning and Generative AI.
+        I am particularly interested in Large Language Models,
+        Retrieval-Augmented Generation and developing
+        AI-powered applications.
+    </p>
+
+    <p>
+        My goal is to continuously improve my technical skills,
+        explore emerging technologies and build meaningful
+        solutions that solve real-world challenges.
+    </p>
+
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="container">
+
+<div class="section-heading">
+    <h2>Technical <span class="gradient">Skills</span></h2>
+    <div class="line"></div>
+    <p>Technologies and tools I have explored.</p>
+</div>
+
+<div class="skills-grid">
+
+    <div class="skill-card">
+        <i class="fab fa-python"></i>
+        <h3>Programming</h3>
+        <p>Python, Java, OOP Concepts and Problem Solving.</p>
+    </div>
+
+    <div class="skill-card">
+        <i class="fas fa-globe"></i>
+        <h3>Web Development</h3>
+        <p>HTML, CSS, JavaScript, React, Node.js and Express.js.</p>
+    </div>
+
+    <div class="skill-card">
+        <i class="fas fa-brain"></i>
+        <h3>Generative AI</h3>
+        <p>LLMs, Prompt Engineering, Groq API and AI Applications.</p>
+    </div>
+
+    <div class="skill-card">
+        <i class="fas fa-database"></i>
+        <h3>RAG & Vector Databases</h3>
+        <p>RAG, Embeddings, Sentence Transformers and ChromaDB.</p>
+    </div>
+
+    <div class="skill-card">
+        <i class="fas fa-robot"></i>
+        <h3>Machine Learning</h3>
+        <p>Machine Learning Fundamentals, Deep Learning and NLP.</p>
+    </div>
+
+    <div class="skill-card">
+        <i class="fas fa-tools"></i>
+        <h3>Tools & Platforms</h3>
+        <p>Git, GitHub, Streamlit, VS Code and Google Colab.</p>
+    </div>
+
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container">
+
+<div class="section-heading">
+    <h2>Featured <span class="gradient">Projects</span></h2>
+    <div class="line"></div>
+    <p>My academic and technical projects.</p>
+</div>
+
+<div class="projects-grid">
+
+    <!-- GEN AI PROJECT -->
+
+    <div class="project-card">
+
+        <div class="project-icon">
+            <i class="fas fa-wand-magic-sparkles"></i>
+        </div>
+
+        <h3>AI-Powered Social Media Content & Script Idea Generator</h3>
+
+        <p>
+            A Generative AI application designed to generate
+            social media content and creative script ideas using
+            Retrieval-Augmented Generation and Large Language Models.
+            It supports text analysis, content generation,
+            multiple story endings and hashtag suggestions.
+        </p>
+
+        <div class="tech">
+            <span>Python</span>
+            <span>RAG</span>
+            <span>Groq API</span>
+            <span>ChromaDB</span>
+            <span>Sentence Transformers</span>
+        </div>
+
+        <a class="project-link"
+           href="https://github.com/kavya-26331/Gen-AI-Mastery"
+           target="_blank"
+           rel="noopener noreferrer">
+            View Project <i class="fas fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+    <!-- FACE RECOGNITION PROJECT -->
+
+    <div class="project-card">
+
+        <div class="project-icon">
+            <i class="fas fa-camera"></i>
+        </div>
+
+        <h3>Face Recognition & License Plate Detection</h3>
+
+        <p>
+            A real-time access control project combining
+            FaceNet-based face recognition and license plate
+            detection for identity verification and vehicle monitoring.
+        </p>
+
+        <div class="tech">
+            <span>Python</span>
+            <span>FaceNet</span>
+            <span>Computer Vision</span>
+            <span>Machine Learning</span>
+        </div>
+
+        <a class="project-link"
+           href="https://github.com/Charanyadav1328"
+           target="_blank"
+           rel="noopener noreferrer">
+            Explore GitHub <i class="fas fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+    <!-- SMART SEGREGATION PROJECT -->
+
+    <div class="project-card">
+
+        <div class="project-icon">
+            <i class="fas fa-recycle"></i>
+        </div>
+
+        <h3>Smart Waste Segregation System</h3>
+
+        <p>
+            An intelligent waste segregation project using
+            ESP32 sensor data and a Decision Tree classifier
+            to support automated waste classification and
+            real-time validation.
+        </p>
+
+        <div class="tech">
+            <span>Python</span>
+            <span>ESP32</span>
+            <span>Decision Tree</span>
+            <span>Machine Learning</span>
+        </div>
+
+        <a class="project-link"
+           href="https://github.com/Charanyadav1328"
+           target="_blank"
+           rel="noopener noreferrer">
+            Explore GitHub <i class="fas fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+</div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+<div class="container">
+
+<div class="section-heading">
+    <h2>My <span class="gradient">Education</span></h2>
+    <div class="line"></div>
+    <p>My academic background.</p>
+</div>
+
+<div class="education-card">
+
+    <h3>Computer Science and Engineering</h3>
+
+    <p>Kalasalingam University</p>
+
+    <p>CGPA: 7.9</p>
+
+    <p>
+        Academic interests: Software Development,
+        Artificial Intelligence and Computer Science.
+    </p>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+
+<div class="contact-box">
+
+    <h2>Let's <span class="gradient">Connect!</span></h2>
+
+    <p>
+        I am always interested in learning new technologies,
+        exploring opportunities and collaborating on innovative projects.
+        Feel free to connect with me.
+    </p>
+
+    <div class="contact-buttons">
+
+        <a href="mailto:YOUR-EMAIL@gmail.com"
+           class="btn primary">
+            <i class="fas fa-envelope"></i> Email Me
+        </a>
+
+        <a href="https://www.linkedin.com/in/venkata-naga-sai-charan-allipuram-1350072a3/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn secondary">
+            <i class="fab fa-linkedin"></i> Connect on LinkedIn
+        </a>
+
+        <a href="https://github.com/Charanyadav1328"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn secondary">
+            <i class="fab fa-github"></i> Visit GitHub
+        </a>
+
+    </div>
+
+    <div class="contact-socials">
+
+        <a href="https://github.com/Charanyadav1328"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="GitHub">
+            <i class="fab fa-github"></i>
+        </a>
+
+        <a href="https://www.linkedin.com/in/venkata-naga-sai-charan-allipuram-1350072a3/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="LinkedIn">
+            <i class="fab fa-linkedin"></i>
+        </a>
+
+    </div>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>Designed & Built by Venkata Naga Sai Charan</p>
+    <p>© <span id="year"></span> Sai Charan. All Rights Reserved.</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+    });
+});
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
